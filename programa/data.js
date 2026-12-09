@@ -2867,7 +2867,7 @@ const EVENTS = [{
     "group": "2",
     "teacher": "ас. М. Шушков",
     "room": "24 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 251,
     "date": "2026-12-02",
@@ -2878,7 +2878,7 @@ const EVENTS = [{
     "group": "6",
     "teacher": "ас. М. Шушков",
     "room": "10 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 252,
     "date": "2026-12-02",
@@ -2889,7 +2889,7 @@ const EVENTS = [{
     "group": "1",
     "teacher": "ас. М. Шушков",
     "room": "10 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 253,
     "date": "2026-12-02",
@@ -2900,7 +2900,7 @@ const EVENTS = [{
     "group": "5",
     "teacher": "ас. М. Шушков",
     "room": "4 ауд.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 254,
     "date": "2026-12-02",
@@ -2911,7 +2911,7 @@ const EVENTS = [{
     "group": "3",
     "teacher": "ас. М. Шушков",
     "room": "20 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 255,
     "date": "2026-12-02",
@@ -2922,7 +2922,7 @@ const EVENTS = [{
     "group": "4",
     "teacher": "ас. М. Шушков",
     "room": "19 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 256,
     "date": "2026-12-03",
@@ -2933,7 +2933,7 @@ const EVENTS = [{
     "group": "Всички",
     "teacher": "доц. д-р П. Неделева",
     "room": "8 ауд.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 257,
     "date": "2026-12-04",
@@ -2944,7 +2944,7 @@ const EVENTS = [{
     "group": "Всички",
     "teacher": "проф. д-р Б. Чернева, доц. д-р Д. Ханев",
     "room": "6 ауд.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 258,
     "date": "2026-12-07",
@@ -2955,7 +2955,7 @@ const EVENTS = [{
     "group": "Всички",
     "teacher": "доц. д-р П. Неделева, доц. д-р Д. Стоянкова",
     "room": "6 ауд.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 259,
     "date": "2026-12-08",
@@ -2966,7 +2966,7 @@ const EVENTS = [{
     "group": "1",
     "teacher": "ас. М. Шушков",
     "room": "25 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 260,
     "date": "2026-12-08",
@@ -2977,7 +2977,7 @@ const EVENTS = [{
     "group": "4",
     "teacher": "докт. Й. Танев",
     "room": "7 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 261,
     "date": "2026-12-08",
@@ -2988,7 +2988,7 @@ const EVENTS = [{
     "group": "1",
     "teacher": "гл. ас. д-р Д. Ханев",
     "room": "10 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 262,
     "date": "2026-12-08",
@@ -2999,7 +2999,7 @@ const EVENTS = [{
     "group": "3",
     "teacher": "ас. М. Шушков",
     "room": "25 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 263,
     "date": "2026-12-08",
@@ -3010,7 +3010,7 @@ const EVENTS = [{
     "group": "2",
     "teacher": "гл. ас. д-р Д. Ханев",
     "room": "14 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 264,
     "date": "2026-12-08",
@@ -3021,7 +3021,7 @@ const EVENTS = [{
     "group": "4",
     "teacher": "",
     "room": "зала Академик",
-    "note": "Съвместно с гр. 6"
+    "note": "Съвместно с гр. 6", "isPassed" : true
 }, {
     "id": 265,
     "date": "2026-12-08",
@@ -3032,7 +3032,7 @@ const EVENTS = [{
     "group": "5",
     "teacher": "ас. М. Шушков",
     "room": "25 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 266,
     "date": "2026-12-08",
@@ -3043,7 +3043,7 @@ const EVENTS = [{
     "group": "6",
     "teacher": "",
     "room": "зала Академик",
-    "note": "Съвместно с гр. 4"
+    "note": "Съвместно с гр. 4", "isPassed" : true
 }, {
     "id": 267,
     "date": "2026-12-08",
@@ -3054,7 +3054,7 @@ const EVENTS = [{
     "group": "1",
     "teacher": "",
     "room": "зала Академик",
-    "note": "Съвместно с гр. 3"
+    "note": "Съвместно с гр. 3", "isPassed" : true
 }, {
     "id": 268,
     "date": "2026-12-08",
@@ -3065,7 +3065,7 @@ const EVENTS = [{
     "group": "2",
     "teacher": "ас. М. Шушков",
     "room": "25 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 269,
     "date": "2026-12-08",
@@ -3076,7 +3076,7 @@ const EVENTS = [{
     "group": "3",
     "teacher": "",
     "room": "зала Академик",
-    "note": "Съвместно с гр. 1"
+    "note": "Съвместно с гр. 1", "isPassed" : true
 }, {
     "id": 270,
     "date": "2026-12-08",
@@ -3087,7 +3087,7 @@ const EVENTS = [{
     "group": "5",
     "teacher": "д-р К. Илчев",
     "room": "11 ауд.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 271,
     "date": "2026-12-08",
@@ -3098,7 +3098,7 @@ const EVENTS = [{
     "group": "2",
     "teacher": "",
     "room": "зала Академик",
-    "note": "Съвместно с гр. 5"
+    "note": "Съвместно с гр. 5", "isPassed" : true
 }, {
     "id": 272,
     "date": "2026-12-08",
@@ -3109,7 +3109,7 @@ const EVENTS = [{
     "group": "4",
     "teacher": "ас. М. Шушков",
     "room": "25 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 273,
     "date": "2026-12-08",
@@ -3120,7 +3120,7 @@ const EVENTS = [{
     "group": "5",
     "teacher": "",
     "room": "зала Академик",
-    "note": "Съвместно с гр. 2"
+    "note": "Съвместно с гр. 2", "isPassed" : true
 }, {
     "id": 274,
     "date": "2026-12-08",
@@ -3131,7 +3131,7 @@ const EVENTS = [{
     "group": "6",
     "teacher": "д-р К. Илчев",
     "room": "10 ауд.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 275,
     "date": "2026-12-08",
@@ -3142,7 +3142,7 @@ const EVENTS = [{
     "group": "3",
     "teacher": "д-р К. Илчев",
     "room": "9 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 276,
     "date": "2026-12-08",
@@ -3153,7 +3153,7 @@ const EVENTS = [{
     "group": "6",
     "teacher": "ас. М. Шушков",
     "room": "25 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 277,
     "date": "2026-12-09",
@@ -3164,7 +3164,7 @@ const EVENTS = [{
     "group": "2",
     "teacher": "ас. М. Шушков",
     "room": "24 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 278,
     "date": "2026-12-09",
@@ -3175,7 +3175,7 @@ const EVENTS = [{
     "group": "6",
     "teacher": "ас. М. Шушков",
     "room": "10 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 279,
     "date": "2026-12-09",
@@ -3186,7 +3186,7 @@ const EVENTS = [{
     "group": "1",
     "teacher": "ас. М. Шушков",
     "room": "10 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 280,
     "date": "2026-12-09",
@@ -3197,7 +3197,7 @@ const EVENTS = [{
     "group": "5",
     "teacher": "ас. М. Шушков",
     "room": "4 ауд.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 281,
     "date": "2026-12-09",
@@ -3208,7 +3208,7 @@ const EVENTS = [{
     "group": "3",
     "teacher": "ас. М. Шушков",
     "room": "20 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 282,
     "date": "2026-12-09",
@@ -3219,7 +3219,7 @@ const EVENTS = [{
     "group": "4",
     "teacher": "ас. М. Шушков",
     "room": "19 с.з.",
-    "note": ""
+    "note": "", "isPassed" : true
 }, {
     "id": 283,
     "date": "2026-12-10",
