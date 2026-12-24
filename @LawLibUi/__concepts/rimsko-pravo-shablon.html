@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitia consensus – Римско право</title>
+<script>
+try {
+  const t = localStorage.getItem("rp-theme");
+  if (t && t !== "white") document.documentElement.setAttribute("data-theme", t);
+} catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== КОНСТАНТИ (променяй само тук) ===== */
+:root {
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;   /* смени с Excalifont/Virgil, ако го хостваш */
+
+  --bg: #ffffff;
+  --text: #242424;
+  --muted: #6b6b6b;
+  --line: #e6e6e6;
+  --link: #1a8917;
+
+  --c-term: #e03131;   /* латински термин */
+  --c-sub: #2f9e44;    /* подвид / категория */
+  --c-expl: #1971c2;   /* обяснение */
+  --c-ex: #e03131;     /* пример */
+  --c-accent: #f08c00; /* подчертавка, стрелки */
+  --c-ink: #1e1e1e;    /* мастило в диаграмите */
+
+  --board-bg: #ffffff;
+  --board-border: #e6e6e6;
+
+  --col: 680px;
+}
+/* ===== ТЕМИ: бяла (по подразбиране), сепия, тъмна ===== */
+:root[data-theme="sepia"] {
+  --bg: #f6efe0;
+  --text: #3b3226;
+  --muted: #8a7b66;
+  --line: #e2d6bd;
+  --board-bg: #fffaf0;
+  --board-border: #e2d6bd;
+}
+:root[data-theme="dark"] {
+  --bg: #121212;
+  --text: #e6e6e6;
+  --muted: #9a9a9a;
+  --line: #2c2c2c;
+  --board-border: #333;
+}
+:root[data-theme="dark"] .case { background: rgba(25, 113, 194, .14); }
+
+/* ===== Превключвател на теми ===== */
+.themes { display: flex; gap: 8px; align-items: center; }
+.theme-btn {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid var(--line); cursor: pointer; padding: 0;
+  transition: transform .15s, border-color .15s;
+}
+.theme-btn:hover { transform: scale(1.12); }
+.theme-btn[aria-pressed="true"] { border-color: var(--c-accent); }
+.theme-btn[data-set="white"] { background: #ffffff; }
+.theme-btn[data-set="sepia"] { background: #f6efe0; }
+.theme-btn[data-set="dark"]  { background: #121212; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 21px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Прогрес на четенето ===== */
+#progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  background: var(--c-accent); z-index: 10;
+}
+
+/* ===== Горна лента ===== */
+.topbar {
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-ui);
+  font-size: 14px;
+}
+.topbar-in {
+  max-width: 1040px; margin: 0 auto; padding: 14px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.brand { font-family: var(--font-hand); font-size: 28px; font-weight: 700; color: var(--text); text-decoration: none; }
+.topbar a { color: var(--muted); text-decoration: none; }
+
+/* ===== Статия ===== */
+article { max-width: var(--col); margin: 0 auto; padding: 56px 24px 96px; }
+
+.kicker {
+  font-family: var(--font-ui); font-size: 13px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--c-accent);
+  margin: 0 0 12px;
+}
+h1 {
+  font-family: var(--font-body); font-weight: 700;
+  font-size: 2.6rem; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 12px;
+}
+.subtitle { font-size: 1.25rem; line-height: 1.5; color: var(--muted); margin: 0 0 28px; }
+
+.meta {
+  font-family: var(--font-ui); font-size: 14px; color: var(--muted);
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  margin-bottom: 40px;
+}
+.meta .dot::before { content: "·"; margin-right: 10px; }
+
+h2 {
+  font-family: var(--font-body); font-weight: 700;
+  font-size: 1.7rem; line-height: 1.25; letter-spacing: -.01em;
+  margin: 2.4em 0 .6em;
+}
+h3 { font-family: var(--font-body); font-size: 1.3rem; margin: 1.8em 0 .4em; }
+p { margin: 0 0 1.3em; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+
+/* латински термин в текста */
+.lat { font-style: italic; }
+mark { background: rgba(240, 140, 0, .22); color: inherit; padding: 0 .15em; border-radius: 3px; }
+
+ul, ol { padding-left: 1.3em; margin: 0 0 1.3em; }
+li { margin-bottom: .5em; }
+
+blockquote {
+  margin: 2em 0; padding: 0 0 0 24px;
+  border-left: 3px solid var(--text);
+  font-style: italic; font-size: 1.15em;
+}
+
+hr { border: 0; text-align: center; margin: 3em 0; }
+hr::before { content: "···"; letter-spacing: .6em; color: var(--muted); font-size: 1.5rem; }
+
+/* ===== Handwritten: общи класове ===== */
+.hand { font-family: var(--font-hand); font-weight: 500; line-height: 1.15; }
+.t-term { color: var(--c-term); font-weight: 700; }
+.t-sub  { color: var(--c-sub);  font-weight: 700; }
+.t-expl { color: var(--c-expl); font-weight: 500; }
+.t-ex   { color: var(--c-ex); }
+.t-ink  { color: var(--c-ink); }
+.hl-line { display: block; height: 4px; border-radius: 4px; background: var(--c-accent); margin: 8px 0 20px; }
+
+/* ===== Дъска (диаграма) – като Excalidraw ===== */
+.board {
+  background: var(--board-bg);
+  border: 1px solid var(--board-border);
+  border-radius: 12px;
+  padding: 28px 32px 32px;
+  margin: 2.2em -48px;           /* леко по-широка от колоната */
+  font-family: var(--font-hand);
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--c-ink);
+}
+@media (max-width: 800px) { .board { margin-left: -12px; margin-right: -12px; padding: 20px; font-size: 24px; } }
+
+.board-title { font-size: 2.2em; font-weight: 700; margin: 0; }
+.board-title .t-term { margin-right: .3em; }
+.board-title .t-expl { font-weight: 700; }
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(150px, 230px) 64px 1fr;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 12px 0;
+}
+.row.plain { grid-template-columns: minmax(150px, 230px) 1fr; }
+.row .k { font-weight: 700; }
+.row .ex { display: block; font-size: .72em; color: var(--c-ex); margin-top: 6px; }
+
+/* пунктирана стрелка */
+.arrow {
+  position: relative; height: 0; width: 100%;
+  border-top: 3px dashed var(--c-accent);
+}
+.arrow::after {
+  content: ""; position: absolute; right: -4px; top: -8px;
+  border-left: 12px solid var(--c-accent);
+  border-top: 6.5px solid transparent; border-bottom: 6.5px solid transparent;
+}
+@media (max-width: 800px) {
+  .row, .row.plain { grid-template-columns: 1fr; gap: 2px; }
+  .arrow { display: none; }
+  .row .v::before { content: "→ "; color: var(--c-accent); }
+}
+
+/* ===== Казус ===== */
+.case {
+  font-family: var(--font-ui); font-size: 17px; line-height: 1.65;
+  background: rgba(25, 113, 194, .07);
+  border-left: 4px solid var(--c-expl);
+  border-radius: 6px; padding: 18px 22px; margin: 2em 0;
+}
+.case .label { font-family: var(--font-hand); font-size: 28px; color: var(--c-expl); font-weight: 700; display: block; margin-bottom: 6px; }
+.case p:last-child { margin-bottom: 0; }
+
+/* ===== Резюме ===== */
+.recap {
+  font-family: var(--font-ui); font-size: 17px;
+  border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; margin: 2.4em 0;
+}
+.recap .label { font-family: var(--font-hand); font-size: 28px; color: var(--c-accent); font-weight: 700; display: block; margin-bottom: 6px; }
+.recap ul { margin: 0; }
+
+/* ===== Навигация между статии ===== */
+.nav {
+  display: flex; justify-content: space-between; gap: 16px;
+  font-family: var(--font-ui); font-size: 15px;
+  border-top: 1px solid var(--line); padding-top: 24px; margin-top: 64px;
+}
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#">Римско право</a>
+    <div class="themes" id="themes">
+      <button class="theme-btn" data-set="white" title="Бяла" aria-label="Бяла тема"></button>
+      <button class="theme-btn" data-set="sepia" title="Сепия" aria-label="Сепия тема"></button>
+      <button class="theme-btn" data-set="dark" title="Тъмна" aria-label="Тъмна тема"></button>
+    </div>
+  </div>
+</header>
+
+<article>
+  <p class="kicker">Сделки · Глава 3</p>
+  <h1>Vitia consensus: порокът на съгласието</h1>
+  <p class="subtitle">Кога волята е формирана неправилно и какво става със сделката.</p>
+
+  <div class="meta">
+    <span>Михаил</span>
+    <span class="dot">8 мин четене</span>
+    <span class="dot">26 ноември 2026</span>
+  </div>
+
+  <p>В римското право са обстоятелствата, които нарушават свободното формиране или правилното изразяване на волята при сключването на правни сделки. Те правят сделката недействителна (нищожна или унищожаема) в зависимост от вида на порока и епохата на развитие на римското право.</p>
+
+  <p>За да породи правно действие една сделка, волята на страните трябва да бъде свободно формирана и ясно изразена. Когато този процес е нарушен, възниква <span class="lat">vitium consensus</span>.</p>
+
+  <h2>1. Преглед на порока</h2>
+
+  <!-- ===== ДИАГРАМА ===== -->
+  <div class="board">
+    <h3 class="board-title hand"><span class="t-term">vitia consensus</span> <span class="t-expl">[пороци на съгласието]</span></h3>
+    <span class="hl-line"></span>
+
+    <div class="row plain">
+      <div class="k t-term">error</div>
+      <div class="v t-ink">грешка</div>
+    </div>
+
+    <div class="row">
+      <div class="k t-sub">in persona</div>
+      <div class="arrow"></div>
+      <div class="v t-expl">по отношение на лицето, с което се договаряме
+        <span class="ex">сключваме с Петър, оказва се Иван</span></div>
+    </div>
+
+    <div class="row">
+      <div class="k t-sub">in negotio</div>
+      <div class="arrow"></div>
+      <div class="v t-expl">във вида на сключения договор
+        <span class="ex">купуваме имот / но получаваме наем</span></div>
+    </div>
+
+    <div class="row">
+      <div class="k t-sub">in substantia</div>
+      <div class="arrow"></div>
+      <div class="v t-expl">съществено разминаване в материята на купуваната вещ
+        <span class="ex">златен пръстен, който е меден</span></div>
+    </div>
+
+    <div class="row plain">
+      <div class="k t-term">dolus</div>
+      <div class="v t-ink">измама</div>
+    </div>
+
+    <div class="row plain">
+      <div class="k t-term">vis</div>
+      <div class="v t-ink">насилие</div>
+    </div>
+  </div>
+  <!-- ===== /ДИАГРАМА ===== -->
+
+  <h2>2. Грешката (error)</h2>
+  <p>Грешката е неправилна представа за обстоятелства от значение за сделката. Римските юристи не я считат за порок във всеки случай. Релевантна е само когато засяга <mark>същественото</mark> за сделката.</p>
+
+  <blockquote>Тук се слага латинска сентенция или цитат от източник.</blockquote>
+
+  <div class="case">
+    <span class="label">Казус</span>
+    <p>Тит купува от Гай „златен“ пръстен, който се оказва медeн. И двамата са убедени, че е златен.</p>
+    <p><strong>Въпрос:</strong> Валидна ли е сделката?</p>
+  </div>
+
+  <h3>Подвидове</h3>
+  <ul>
+    <li><span class="lat">error in persona</span> – относно лицето;</li>
+    <li><span class="lat">error in negotio</span> – относно вида на договора;</li>
+    <li><span class="lat">error in substantia</span> – относно материята на вещта.</li>
+  </ul>
+
+  <hr>
+
+  <div class="recap">
+    <span class="label">Накратко</span>
+    <ul>
+      <li>Пороците на съгласието засягат формирането или изразяването на волята.</li>
+      <li>Грешката е релевантна само ако е съществена.</li>
+      <li>Dolus и vis се разглеждат отделно.</li>
+    </ul>
+  </div>
+
+  <nav class="nav">
+    <a href="#">← Предишна: Правни сделки</a>
+    <a href="#">Следваща: Dolus →</a>
+  </nav>
+</article>
+
+<script>
+const PROGRESS_ID = "progress";
+const THEMES_ID = "themes";
+const THEME_KEY = "rp-theme";
+const DEFAULT_THEME = "white";
+
+/* ----- Теми ----- */
+const root = document.documentElement;
+const buttons = document.querySelectorAll("#" + THEMES_ID + " .theme-btn");
+
+const applyTheme = (name) => {
+  if (name === DEFAULT_THEME) root.removeAttribute("data-theme");
+  else root.setAttribute("data-theme", name);
+  buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === name)));
+  try { localStorage.setItem(THEME_KEY, name); } catch (e) {}
+};
+
+let saved = DEFAULT_THEME;
+try { saved = localStorage.getItem(THEME_KEY) || DEFAULT_THEME; } catch (e) {}
+applyTheme(saved);
+buttons.forEach((b) => b.addEventListener("click", () => applyTheme(b.dataset.set)));
+
+/* ----- Прогрес на четенето ----- */
+const bar = document.getElementById(PROGRESS_ID);
+const update = () => {
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+};
+addEventListener("scroll", update, { passive: true });
+addEventListener("resize", update);
+update();
+</script>
+</body>
+</html>

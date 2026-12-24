@@ -1070,3 +1070,37 @@ main {
     --card: var(--panel)
   }
 }
+
+.bk-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pactions {
+  margin: 16px 0 4px;
+}
+
+.read-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: var(--pur);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14.5px;
+  text-decoration: none;
+  transition: opacity .15s, transform .1s ease-out;
+}
+
+.read-btn:hover {
+  opacity: .92;
+}
+
+.read-btn:active {
+  transform: scale(.98);
+}

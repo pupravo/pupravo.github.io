@@ -32,7 +32,8 @@ const initials  = n   => n.split(' ').map(w=>w[0]).join('');
 
 // ---------- templates ----------
 const cover = b => `<div class="cv" style="background:${b.bg};color:${b.fg};  background-size: cover;"></div>`;
-const card = b => `<article class="bk">${cover(b)}<p class="bt">${b.t}</p><p class="ba">${b.a}</p><p class="br">${fmt(b.r)}</p></article>`;
+const bookUrl = b => `book.html?pageId=${encodeURIComponent(b.pageId)}&id=${b.id}`;
+const card = b => `<article class="bk" data-book="${b.id}" tabindex="0" role="link" aria-label="${b.t}"><a class="bk-link" href="${bookUrl(b)}">${cover(b)}<p class="bt">${b.t}</p><p class="ba">${b.a}</p><p class="br">${fmt(b.r)}</p></a></article>`;
 const status = b => ({
   free:`<button class="st take" data-take="${b.id}">Take book</button>`,
   mine:`<button class="st ret" data-ret="${b.id}">Return book<small>You have ${b.d} days left</small></button>`,
@@ -107,6 +108,7 @@ const panelHTML = b => `
   <div class="pcover">${cover(b)}</div>
   <h2 class="ptitle">${b.t}</h2><p class="pauthor">${b.a}</p>
   <div class="pmeta"><span class="rt">${fmt(b.r)}</span><span class="cat"><span class="dot" style="background:${CATS[b.c][1]}33;color:${CATS[b.c][1]}">${b.c}</span>${CATS[b.c][0]}</span></div>
+  <div class="pactions"><a class="read-btn" href="${bookUrl(b)}">Прочети книгата</a></div>
   <div class="sec"><div class="head">Status</div>${status(b)}</div>
   <div class="sec"><div class="head">About</div><p class="pdesc">${DESC[b.c]}</p></div>
   <div class="sec"><div class="head">Details</div>
@@ -145,7 +147,7 @@ document.addEventListener('click', e => {
   if (hit('.pin')) { document.querySelectorAll('.pin').forEach(p=>p.classList.remove('on')); hit('.pin').classList.add('on'); }
   if (hit('[data-nav]')) { document.querySelectorAll('[data-nav]').forEach(p=>p.classList.remove('on')); hit('[data-nav]').classList.add('on'); }
   if (hit('[data-close]')) setPanel(false);
-  if (hit('.row') && !hit('button')) selectBook(+hit('.row').dataset.row);
+  if (hit('.row') && !hit('button, a')) selectBook(+hit('.row').dataset.row);
   if (hit('[data-tab]')) { state.tab = hit('[data-tab]').dataset.tab; drawTabs(); drawCar(); }
   if (hit('[data-sort]')) { state.dir = state.dir===1 ? -1 : 1; state.page = 1; drawRows(); }
   if (hit('[data-page]') && !hit('[data-page]').disabled) { state.page = +hit('[data-page]').dataset.page; drawRows(); document.querySelector('.tw').scrollIntoView({behavior:'smooth',block:'start'}); }

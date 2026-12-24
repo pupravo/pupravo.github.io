@@ -32,7 +32,8 @@ const initials  = n   => n.split(' ').map(w=>w[0]).join('');
 
 // ---------- templates ----------
 const cover = b => `<div class="cv" style="background:${b.bg};color:${b.fg};  background-size: cover;"></div>`;
-const card = b => `<article class="bk">${cover(b)}<p class="bt">${b.t}</p><p class="ba">${b.a}</p><p class="br">${fmt(b.r)}</p></article>`;
+const bookUrl = b => `book.html?pageId=${encodeURIComponent(b.pageId)}&id=${b.id}&from=index`;
+const card = b => `<article class="bk" data-book="${b.id}" tabindex="0" role="link" aria-label="${b.t}"><a class="bk-link" href="${bookUrl(b)}">${cover(b)}<p class="bt">${b.t}</p><p class="ba">${b.a || ''}</p><p class="br">${fmt(b.r)}</p></a></article>`;
 const status = b => ({
   free:`<button class="st take" data-take="${b.id}">Take book</button>`,
   mine:`<button class="st ret" data-ret="${b.id}">Return book<small>You have ${b.d} days left</small></button>`,
@@ -143,7 +144,11 @@ document.addEventListener('click', e => {
   if (hit('.pin')) { document.querySelectorAll('.pin').forEach(p=>p.classList.remove('on')); hit('.pin').classList.add('on'); }
   if (hit('[data-nav]')) { document.querySelectorAll('[data-nav]').forEach(p=>p.classList.remove('on')); hit('[data-nav]').classList.add('on'); }
   if (hit('[data-close]')) setPanel(false);
-  if (hit('.row') && !hit('button')) selectBook(+hit('.row').dataset.row);
+  if (hit('.row') && !hit('button, a')) {
+    const id = +hit('.row').dataset.row;
+    const b = find(id);
+    if (b) location.href = bookUrl(b);
+  }
   if (hit('[data-tab]')) { state.tab = hit('[data-tab]').dataset.tab; drawTabs(); drawCar(); }
   if (hit('[data-sort]')) { state.dir = state.dir===1 ? -1 : 1; state.page = 1; drawRows(); }
   if (hit('[data-page]') && !hit('[data-page]').disabled) { state.page = +hit('[data-page]').dataset.page; drawRows(); document.querySelector('.tw').scrollIntoView({behavior:'smooth',block:'start'}); }

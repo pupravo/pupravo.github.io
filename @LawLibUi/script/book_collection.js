@@ -981,8 +981,8 @@ const BOOKS = [
 
 
 const DESC = {
-    D: 'A practical look at design thinking: how to research users, shape ideas and turn them into interfaces people actually enjoy.',
-    P: 'A deep dive for engineers: patterns, trade-offs and real-world examples to help you write code that stays maintainable as it grows.',
-    B: 'Lessons on building and running teams and products, backed by case studies from companies that scaled and ones that stumbled.',
-    R: 'A hands-on guide to finding, interviewing and hiring great people, with frameworks you can apply to your next open role.'
+  D: 'A practical look at design thinking: how to research users, shape ideas and turn them into interfaces people actually enjoy.',
+  P: 'A deep dive for engineers: patterns, trade-offs and real-world examples to help you write code that stays maintainable as it grows.',
+  B: 'Lessons on building and running teams and products, backed by case studies from companies that scaled and ones that stumbled.',
+  R: 'A hands-on guide to finding, interviewing and hiring great people, with frameworks you can apply to your next open role.'
 };

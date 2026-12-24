@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Четене — Правна библиотека</title>
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme:light)").matches ? "light" : "dark")
+    }
+    catch (e) {
+      document.documentElement.dataset.theme = "dark"
+    }
+  </script>
+  <link rel="stylesheet" href="style/styles.css">
+  <link rel="stylesheet" href="style/reader.css">
+</head>
+
+<body>
+  <div class="app">
+    <header class="topbar" id="topbar">
+      <button class="ib" data-act="left" aria-label="Съдържание (глави)" title="Глави и теми">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <path d="M9 4v16" />
+        </svg>
+      </button>
+
+      <a class="ib back-lib" id="backLink" href="books.html" aria-label="Обратно към библиотеката" title="Обратно към библиотеката">
+        <svg viewBox="0 0 24 24">
+          <path d="M19 12H5M11 6l-6 6 6 6" />
+        </svg>
+      </a>
+
+      <div class="title reader-title" id="topbarTitle">Зареждане…</div>
+
+      <div class="reader-top-nav" id="topNavBtns">
+        <button class="ib" id="topPrev" aria-label="Предишна тема" title="Предишна тема" disabled>
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
+        </button>
+        <span class="reader-pos" id="topPos"></span>
+        <button class="ib" id="topNext" aria-label="Следваща тема" title="Следваща тема" disabled>
+          <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+      </div>
+
+      <button class="ib" data-act="theme" id="themeBtn"></button>
+      <button class="ib" data-act="right" aria-label="Структура на темата" title="Структура на темата">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <path d="M14 4v16" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="body reader-body" id="body">
+      <aside class="left reader-left" id="tocSidebar" style="width: 300px;">
+        <div class="toc-book" id="tocBook"></div>
+        <div class="toc-search">
+          <input id="tocFilter" type="search" placeholder="Филтър по глава или тема…" autocomplete="off">
+        </div>
+        <nav class="toc-tree" id="tocTree" aria-label="Глави и теми"></nav>
+      </aside>
+
+      <main class="reader-main">
+        <div class="reader-progress-track"><div class="reader-progress-bar" id="progressBar"></div></div>
+        <div class="scroll reader-scroll" id="readerScroll">
+          <article class="reader-article" id="readerArticle">
+            <div class="reader-loading">Зареждане на книгата…</div>
+          </article>
+        </div>
+      </main>
+
+      <aside class="right reader-right" id="right">
+        <div class="rin" id="outlinePanel"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="script/book_collection.js"></script>
+  <script src="script/reader_app.js"></script>
+</body>
+
+</html>
