@@ -18,7 +18,7 @@ const setTheme = (t, save) => {
   document.documentElement.dataset.theme = t;
   $('themeBtn').innerHTML = t === 'dark' ? ICON.sun : ICON.moon;
   $('themeBtn').setAttribute('aria-label', t === 'dark' ? 'Светла тема' : 'Тъмна тема');
-  if (save) try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  if (save) try { localStorage.setItem(THEME_KEY, t); } catch (e) { }
 };
 setTheme(document.documentElement.dataset.theme || 'dark');
 
@@ -190,13 +190,13 @@ function renderBookHeader() {
 
   document.title = `${title} — Правна библиотека`;
   $('topbarTitle').textContent = title;
-  $('tocBook').innerHTML = `
-    <div class="cv" style="background:${esc(bg)};color:${esc(fg)};background-size:cover;"></div>
-    <div class="toc-book-meta">
-      <div class="toc-book-title">${esc(title)}</div>
-      ${author ? `<div class="toc-book-author">${esc(author)}</div>` : ''}
-      ${stats ? `<div class="toc-book-stats">${esc(stats)}</div>` : ''}
-    </div>`;
+  // $('tocBook').innerHTML = `
+  //   <div class="cv" style="background:${esc(bg)};color:${esc(fg)};background-size:cover;"></div>
+  //   <div class="toc-book-meta">
+  //     <div class="toc-book-title">${esc(title)}</div>
+  //     ${author ? `<div class="toc-book-author">${esc(author)}</div>` : ''}
+  //     ${stats ? `<div class="toc-book-stats">${esc(stats)}</div>` : ''}
+  //   </div>`;
 }
 
 function renderToc() {
@@ -275,7 +275,7 @@ function syncUrlAndStorage(chIdx, pgIdx) {
   history.replaceState(null, '', url.toString());
   try {
     localStorage.setItem(`reader_pos_${readerState.pageId}`, JSON.stringify({ chIdx, pgIdx }));
-  } catch (e) {}
+  } catch (e) { }
 }
 
 async function openFlatIndex(flatIdx) {
@@ -413,7 +413,7 @@ async function init() {
           const found = flat.findIndex(x => x.chIdx === saved.chIdx && x.pgIdx === saved.pgIdx);
           if (found >= 0) startIdx = found;
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     await openFlatIndex(startIdx);
