@@ -15,6 +15,14 @@
   grid-template-columns: 0 1fr 0;
 }
 
+.reader-body.no-l .reader-left {
+  padding-left: 0;
+  padding-right: 0;
+  border-right-color: transparent;
+  overflow: hidden;
+  visibility: hidden;
+}
+
 .back-lib {
   text-decoration: none;
   color: inherit;
@@ -553,6 +561,12 @@
   .reader-body,
   .reader-body.no-r {
     grid-template-columns: 0 1fr 0;
+  }
+  .reader-body:not(.show-l) .reader-left {
+    padding-left: 0;
+    padding-right: 0;
+    overflow: hidden;
+    visibility: hidden;
   }
   .reader-body.show-l {
     grid-template-columns: 100% 0 0;
