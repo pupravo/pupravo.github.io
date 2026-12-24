@@ -190,13 +190,6 @@ function renderBookHeader() {
 
   document.title = `${title} — Правна библиотека`;
   $('topbarTitle').textContent = title;
-  // $('tocBook').innerHTML = `
-  //   <div class="cv" style="background:${esc(bg)};color:${esc(fg)};background-size:cover;"></div>
-  //   <div class="toc-book-meta">
-  //     <div class="toc-book-title">${esc(title)}</div>
-  //     ${author ? `<div class="toc-book-author">${esc(author)}</div>` : ''}
-  //     ${stats ? `<div class="toc-book-stats">${esc(stats)}</div>` : ''}
-  //   </div>`;
 }
 
 function renderToc() {
