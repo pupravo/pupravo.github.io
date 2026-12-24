@@ -8,7 +8,7 @@
 }
 
 .reader-body.no-r {
-  grid-template-columns: 300px 1fr 0;
+  grid-template-columns: 400px 1fr 0;
 }
 
 .reader-body.no-l.no-r {
