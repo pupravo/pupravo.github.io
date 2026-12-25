@@ -84,7 +84,18 @@
     </div>
   </div>
 
-  <script src="script/book_collection.js"></script>
+  <div class="law-drawer-backdrop" id="lawDrawerBackdrop"></div>
+  <aside class="law-drawer" id="lawDrawer" aria-hidden="true"></aside>
+
+  <script>
+    (function () {
+      var from = new URLSearchParams(location.search).get('from');
+      var src = from === 'index' ? 'script/index_collection.js' : 'script/book_collection.js';
+      document.write('<script src="' + src + '"><\/script>');
+    })();
+  </script>
+  <script src="lex-flex/manifest.js"></script>
+  <script src="script/law_bridge.js"></script>
   <script src="script/reader_app.js"></script>
 </body>
 

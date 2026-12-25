@@ -176,7 +176,8 @@ const readerState = {
   flat: [],       // [{ chIdx, pgIdx, folder, page }]
   activeFlatIdx: 0,
   openChapters: new Set([0]),
-  filter: ''
+  filter: '',
+  lastHeadings: []
 };
 
 function renderBookHeader() {
@@ -233,6 +234,7 @@ function renderToc() {
 }
 
 function renderOutline(headings) {
+  readerState.lastHeadings = headings || [];
   const infoHtml = book ? `
     <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--line);">
       <div class="outline-title">За книгата</div>
@@ -296,9 +298,13 @@ async function openFlatIndex(flatIdx) {
   $('readerArticle').innerHTML = '<div class="reader-loading">Зареждане на темата…</div>';
 
   try {
-    const res = await fetch(`content/${encodeURIComponent(readerState.pageId)}/${encodeRelPath(item.page.file)}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const mdText = await res.text();
+    const bundleText = window.CONTENT_REGISTRY?.[readerState.pageId]?.files?.[item.page.file];
+    let mdText = bundleText;
+    if (typeof mdText !== 'string') {
+      const res = await fetch(`content/${encodeURIComponent(readerState.pageId)}/${encodeRelPath(item.page.file)}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      mdText = await res.text();
+    }
     const { html, headings } = renderMarkdown(mdText);
 
     const words = mdText.trim().split(/\s+/).length;
@@ -335,6 +341,10 @@ async function openFlatIndex(flatIdx) {
     `;
 
     renderOutline(headings);
+    if (window.LAW_BRIDGE) {
+      const mdEl = $('readerArticle').querySelector('.md-body');
+      window.LAW_BRIDGE.linkifyLawReferences(mdEl);
+    }
     $('readerScroll').scrollTo({ top: 0, behavior: 'auto' });
 
     if (mobile()) body.classList.remove('show-l');
@@ -353,15 +363,39 @@ function showMissingContent(reason) {
   $('tocTree').innerHTML = '';
   $('outlinePanel').innerHTML = '';
   updateProgressAndTopNav();
+  const sampleId = '3acae491-ed54-8084-b9dc-fcd9e041e2f0';
+  const sampleBtn = readerState.pageId !== sampleId
+    ? `<a class="ch-jump-btn" style="text-decoration:none;display:inline-flex;align-items:center;" href="book.html?pageId=${sampleId}">Отвори наличната книга (Гражданско право)</a>`
+    : '';
   $('readerArticle').innerHTML = `
     <div class="reader-empty">
       <h2>Съдържанието не е налично</h2>
       <p>${esc(reason)}</p>
-      <a class="read-btn" style="display:inline-flex;width:auto;" href="${$('backLink').href}">Обратно към библиотеката</a>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <a class="read-btn" style="display:inline-flex;width:auto;" href="${$('backLink').href}">Обратно към библиотеката</a>
+        ${sampleBtn}
+      </div>
     </div>`;
 }
 
+function loadBookBundle(pid) {
+  if (window.CONTENT_REGISTRY?.[pid]) return Promise.resolve(window.CONTENT_REGISTRY[pid]);
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = `content/${encodeURIComponent(pid)}/bundle.js`;
+    s.async = true;
+    s.onload = () => window.CONTENT_REGISTRY?.[pid] ? resolve(window.CONTENT_REGISTRY[pid]) : reject(new Error('Празен bundle'));
+    s.onerror = () => reject(new Error('Няма bundle.js'));
+    document.head.appendChild(s);
+  });
+}
+
 async function init() {
+  window.CONTENT_REGISTRY = window.CONTENT_REGISTRY || {};
+  if (typeof window.registerBookContent !== 'function') {
+    window.registerBookContent = (id, payload) => { window.CONTENT_REGISTRY[id] = payload; };
+  }
+
   if (!readerState.pageId) {
     showMissingContent('Не е избрана книга (липсва pageId).');
     return;
@@ -370,9 +404,17 @@ async function init() {
   renderBookHeader();
 
   try {
-    const res = await fetch(`content/${encodeURIComponent(readerState.pageId)}/meta.json`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const meta = await res.json();
+    let meta = window.CONTENT_REGISTRY[readerState.pageId]?.meta || null;
+    if (!meta) {
+      try {
+        const res = await fetch(`content/${encodeURIComponent(readerState.pageId)}/meta.json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        meta = await res.json();
+      } catch (fetchErr) {
+        const bundle = await loadBookBundle(readerState.pageId);
+        meta = bundle.meta;
+      }
+    }
     readerState.meta = meta;
 
     const flat = [];
@@ -460,7 +502,132 @@ $('outlinePanel').addEventListener('click', e => {
   }
 });
 
+function openLawDrawer() {
+  $('lawDrawerBackdrop').classList.add('open');
+  $('lawDrawer').classList.add('open');
+  $('lawDrawer').setAttribute('aria-hidden', 'false');
+}
+
+function closeLawDrawer() {
+  $('lawDrawerBackdrop').classList.remove('open');
+  $('lawDrawer').classList.remove('open');
+  $('lawDrawer').setAttribute('aria-hidden', 'true');
+}
+
+$('lawDrawerBackdrop').addEventListener('click', closeLawDrawer);
+
+$('lawDrawer').addEventListener('click', e => {
+  if (e.target.closest('[data-close-law]')) {
+    closeLawDrawer();
+    return;
+  }
+  const navArtBtn = e.target.closest('[data-law-nav]');
+  if (navArtBtn) {
+    openLawRefInSidebar(navArtBtn.dataset.lawNav, navArtBtn.dataset.artNav, '');
+  }
+});
+
+async function openLawRefInSidebar(lawId, artNum, paraNum) {
+  if (!window.LAW_BRIDGE) return;
+  const drawer = $('lawDrawer');
+  const drawerHead = title => `
+    <div class="law-sb-head">
+      <span class="law-sb-title">${esc(title)}</span>
+      <button class="ib" data-close-law aria-label="Затвори">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>`;
+
+  openLawDrawer();
+  drawer.innerHTML = `${drawerHead('Нормативна уредба')}<div class="law-drawer-body"><div class="law-sb-loading">Зареждане на правна норма…</div></div>`;
+
+  try {
+    const law = await window.LAW_BRIDGE.ensureLawLoaded(lawId);
+    const found = window.LAW_BRIDGE.findArticleInLaw(lawId, artNum);
+
+    if (!found) {
+      drawer.innerHTML = `
+        ${drawerHead(`${law.abbr} — Чл. ${artNum}`)}
+        <div class="law-drawer-body">
+          <div class="law-sb-card">
+            <div class="law-sb-badge">${esc(law.abbr)}</div>
+            <h3 class="law-sb-art">Чл. ${esc(artNum)}</h3>
+            <p class="law-sb-err">Член ${esc(artNum)} не е намерен в ${esc(law.name)}.</p>
+            <a class="read-btn" href="laws.html#law=${encodeURIComponent(lawId)}" style="margin-top:12px;">Отвори ${esc(law.abbr)}</a>
+          </div>
+        </div>`;
+      return;
+    }
+
+    const { chapterTitle, art, prevArt, nextArt } = found;
+    const decisions = window.LAW_BRIDGE.findDecisionsForArticle(lawId, art.id);
+    const cleanArtId = String(art.id || '').replace(/^art-/i, '') || artNum;
+
+    const parasHtml = (art.paragraphs || []).map(p => {
+      const isHl = paraNum && String(p.num) === String(paraNum);
+      const numLabel = p.num !== null && p.num !== undefined ? `<span class="law-para-num">(${esc(p.num)})</span> ` : '';
+      return `<p class="law-para${isHl ? ' hl' : ''}">${numLabel}${esc(p.text)}</p>`;
+    }).join('');
+
+    const decHtml = decisions.length ? `
+      <div class="law-sb-practice">
+        <div class="outline-title">Практика (${decisions.length})</div>
+        ${decisions.map(d => `
+          <div class="law-practice-item">
+            <div class="law-practice-title">${esc(d.court ? `${d.court}: ` : '')}${esc(d.decision || d.title || 'Решение')}</div>
+            ${d.summary ? `<p class="law-practice-sum">${esc(d.summary)}</p>` : ''}
+          </div>`).join('')}
+      </div>` : '';
+
+    const prevNum = prevArt ? String(prevArt.id || '').replace(/^art-/i, '') : '';
+    const nextNum = nextArt ? String(nextArt.id || '').replace(/^art-/i, '') : '';
+
+    drawer.innerHTML = `
+      ${drawerHead(`${law.abbr} — ${art.number || `Чл. ${artNum}.`}`)}
+      <div class="law-drawer-body">
+        <div class="law-sb-card">
+          <div class="law-sb-law">
+            <span class="law-sb-badge">${esc(law.abbr)}</span>
+            <span class="law-sb-lawname">${esc(law.name)}</span>
+          </div>
+          ${chapterTitle ? `<div class="law-sb-chapter">${esc(chapterTitle)}</div>` : ''}
+          <h3 class="law-sb-art">${esc(art.number || `Чл. ${artNum}.`)}</h3>
+          <div class="law-sb-paras">${parasHtml}</div>
+
+          <div class="law-sb-nav">
+            <button class="ch-jump-btn" ${prevArt ? `data-law-nav="${esc(lawId)}" data-art-nav="${esc(prevNum)}"` : 'disabled'}>‹ ${prevArt ? esc(prevArt.number) : 'Начало'}</button>
+            <button class="ch-jump-btn" ${nextArt ? `data-law-nav="${esc(lawId)}" data-art-nav="${esc(nextNum)}"` : 'disabled'}>${nextArt ? esc(nextArt.number) : 'Край'} ›</button>
+          </div>
+
+          <a class="read-btn" href="laws.html#law=${encodeURIComponent(lawId)}&art=${encodeURIComponent(cleanArtId)}" style="margin-top:12px;">
+            Отвори в Нормативна уредба →
+          </a>
+        </div>
+        ${decHtml}
+      </div>`;
+  } catch (err) {
+    drawer.innerHTML = `
+      ${drawerHead('Нормативна уредба')}
+      <div class="law-drawer-body">
+        <div class="law-sb-card">
+          <p class="law-sb-err">${esc(err.message)}</p>
+        </div>
+      </div>`;
+  }
+}
+
+$('readerArticle').addEventListener('click', e => {
+  const refBtn = e.target.closest('.law-ref-link');
+  if (refBtn) {
+    openLawRefInSidebar(refBtn.dataset.lawRef, refBtn.dataset.artRef, refBtn.dataset.paraRef || '');
+  }
+});
+
 addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('lawDrawer').classList.contains('open')) {
+    closeLawDrawer();
+    return;
+  }
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
   if (e.key === 'ArrowLeft' && readerState.activeFlatIdx > 0) {
     openFlatIndex(readerState.activeFlatIdx - 1);

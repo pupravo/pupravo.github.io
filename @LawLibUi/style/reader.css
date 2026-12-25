@@ -1,10 +1,10 @@
 /* Reader layout overrides & typography */
 .reader-body {
-  grid-template-columns: 300px 1fr 270px;
+  grid-template-columns: 300px 1fr 330px;
 }
 
 .reader-body.no-l {
-  grid-template-columns: 0 1fr 270px;
+  grid-template-columns: 0 1fr 330px;
 }
 
 .reader-body.no-r {
@@ -486,7 +486,7 @@
 
 /* Right outline panel */
 .reader-right .rin {
-  min-width: min(270px, 100vw);
+  min-width: min(330px, 100vw);
   padding: 16px 16px 28px;
 }
 
@@ -588,4 +588,215 @@
   .reader-pos {
     display: none;
   }
+}
+
+/* Inline legal references & sidebar norm viewer */
+.law-ref-link {
+  display: inline;
+  padding: 1px 5px;
+  margin: 0 1px;
+  border-radius: 5px;
+  background: var(--pur-bg);
+  color: var(--pur-tx);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+.law-ref-link:hover {
+  background: var(--pur);
+  color: #fff;
+  text-decoration-style: solid;
+}
+
+.law-sb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  flex: none;
+}
+
+.law-sb-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.law-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 55;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}
+
+.law-drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.law-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(660px, 100vw);
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.4);
+  z-index: 60;
+  transform: translateX(100%);
+  transition: transform .26s var(--spring);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.law-drawer.open {
+  transform: translateX(0);
+}
+
+.law-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 22px 32px;
+}
+
+.law-sb-back {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--pur-tx);
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--pur-bg);
+}
+
+.law-sb-back:hover {
+  opacity: .88;
+}
+
+.law-sb-loading,
+.law-sb-err {
+  font-size: 13.5px;
+  color: var(--dim);
+  padding: 12px 0;
+}
+
+.law-sb-card {
+  background: var(--card);
+  /* border: 1px solid var(--line); */
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.law-sb-law {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.law-sb-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--pur-bg);
+  color: var(--pur-tx);
+  flex: none;
+}
+
+.law-sb-lawname {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--dim);
+  line-height: 1.3;
+}
+
+.law-sb-chapter {
+  font-size: 11.5px;
+  color: var(--faint);
+  margin-bottom: 10px;
+}
+
+.law-sb-art {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.law-sb-paras {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.law-para {
+  margin: 0;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.law-para.hl {
+  background: var(--pur-bg);
+  border-left: 3px solid var(--pur);
+  padding-left: 8px;
+}
+
+.law-para-num {
+  font-weight: 700;
+  color: var(--pur-tx);
+}
+
+.law-sb-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.law-sb-practice {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.law-practice-item {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 12.8px;
+}
+
+.law-practice-title {
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.law-practice-sum {
+  color: var(--dim);
+  line-height: 1.45;
+  margin: 0;
 }

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Нормативна уредба — Правна библиотека</title>
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme:light)").matches ? "light" : "dark");
+    } catch (e) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+  <link rel="stylesheet" href="lex-flex/style.css">
+  <link rel="stylesheet" href="style/styles.css">
+  <link rel="stylesheet" href="style/laws_theme.css">
+</head>
+
+<body>
+  <div class="app">
+    <header class="topbar" id="topbar">
+      <button class="ib" data-act="left" aria-label="Sidebar">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <path d="M9 4v16" />
+        </svg>
+      </button>
+
+      <div class="title">Правна Библиотека</div>
+      <button class="ib" data-act="theme" id="themeBtn"></button>
+    </header>
+
+    <div class="body no-r" id="body">
+      <aside class="left" style="width: 260px;">
+        <div id="nav"></div>
+        <div id="pinned"></div>
+      </aside>
+
+      <main class="laws-main">
+        <div class="scroll laws-main-scroll">
+          <div class="laws-subbar">
+            <div class="laws-brand">
+              <h1 id="brandTitle">КРБ & Практика на КС</h1>
+              <span id="brandSubtitle">Публично право • Професионален правен справочник</span>
+            </div>
+
+            <div class="laws-actions">
+              <label class="toggle-label" id="onlyWithDecisionsWrap">
+                <input type="checkbox" id="onlyWithDecisions" />
+                <span id="onlyWithDecisionsLabel">Само с практика на КС</span>
+              </label>
+
+              <button class="btn" id="openCasesDrawerBtn" onclick="openCasesDrawer()" title="Всички казуси по папки">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                <span>Казуси</span>
+                <span class="cases-count-pill" id="casesCountBadge">0</span>
+              </button>
+
+              <button class="btn btn-accent" id="newCaseBtn" onclick="openCaseModal()" title="Започни нов казус">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Нов казус</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stage-container laws-stage-wrap">
+            <div class="case-picker-banner" id="casePickerBanner" style="display:none;"></div>
+            <section class="case-dashboard" id="caseDashboard" style="display:none;"></section>
+
+            <div class="stage-grid" id="lawsStageGrid">
+              <div class="view-toolbar">
+                <div class="toolbar-left">
+                  <button class="chapters-btn laws-btn" id="lawsDrawerBtn" onclick="openLawsDrawer()"
+                    title="Избери законодателна уредба (Публично, Наказателно, Гражданско)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 3v18"></path>
+                      <path d="M5 7h14"></path>
+                      <path d="M3 14l2-7 2 7a2 2 0 0 1-4 0z"></path>
+                      <path d="M17 14l2-7 2 7a2 2 0 0 1-4 0z"></path>
+                      <path d="M8 21h8"></path>
+                    </svg>
+                    <span id="lawsBtnLabel">Закони</span>
+                    <span class="toolbar-law-pill" id="activeLawPill">КРБ</span>
+                  </button>
+
+                  <div class="segmented-control" role="tablist" aria-label="Режим на преглед">
+                    <button class="seg-btn active" id="btnViewSingle" onclick="setViewMode('single')" title="Една карта"
+                      aria-label="Една карта">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="4" width="16" height="16" rx="2.5"></rect>
+                        <line x1="8" y1="9" x2="16" y2="9"></line>
+                        <line x1="8" y1="13" x2="14" y2="13"></line>
+                      </svg>
+                    </button>
+                    <button class="seg-btn" id="btnViewList" onclick="setViewMode('list')" title="Списък от карти"
+                      aria-label="Списък от карти">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="3" width="16" height="7" rx="1.8"></rect>
+                        <rect x="4" y="14" width="16" height="7" rx="1.8"></rect>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="toolbar-right">
+                  <button class="fav-filter-btn" id="favFilterBtn" onclick="toggleOnlyFavorites()"
+                    title="Покажи само любимите членове за текущия закон" aria-pressed="false">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                      </polygon>
+                    </svg>
+                    <span>Любими</span>
+                    <span class="fav-count-badge" id="favCountBadge">0</span>
+                  </button>
+
+                  <button class="chapters-btn" id="chaptersDrawerBtn" onclick="openChaptersDrawer()"
+                    title="Избери глава от текущия закон">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    <span id="chaptersBtnLabel">Глави</span>
+                    <span class="chapter-active-dot"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="stage-search-bar">
+                <div class="stage-search-jump">
+                  <input type="text" id="quickJumpInput" class="stage-jump-input" placeholder="Чл. № (Enter)"
+                    title="Въведи номер на член (напр. 120 или 130а) и натисни Enter" autocomplete="off" />
+                </div>
+                <div class="stage-search-text">
+                  <svg class="toolbar-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input type="text" id="searchInput" class="stage-text-input" placeholder="Търси текст, к.д. №, решение (мин. 2 знака)..." autocomplete="off" />
+                  <button type="button" class="toolbar-search-clear" id="clearSearchBtn" title="Изчисти търсенето" aria-label="Изчисти търсенето" style="display:none;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  </button>
+                </div>
+              </div>
+
+              <button class="nav-arrow nav-arrow-left" id="navArrowPrev" onclick="prevCard()"
+                title="Предишен член (←)">‹</button>
+
+              <div class="stage-center" id="cardsStage"></div>
+
+              <button class="nav-arrow nav-arrow-right" id="navArrowNext" onclick="nextCard()"
+                title="Следващ член (→)">›</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="right" id="right"></aside>
+    </div>
+  </div>
+
+  <!-- LexFlex Drawer & Modals -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeSideDrawer()"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-hidden="true"></aside>
+
+  <div class="modal-overlay" id="caseModal" onclick="handleBackdropClick(event, 'caseModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="caseModalTitle">Нов казус</h2>
+        <button class="icon-btn" onclick="closeModal('caseModal')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <span>Затвори</span>
+        </button>
+      </div>
+      <p class="modal-desc" id="caseModalDesc">
+        Въведи име и описание на казуса. След създаване ще можеш да добавяш членове от законите и коментари в последователност.
+      </p>
+      <div class="form-error" id="caseModalError" style="display:none;"></div>
+      <div class="form-field">
+        <label for="caseTitleInput">Име на казуса *</label>
+        <input type="text" id="caseTitleInput" class="form-input" placeholder="напр. Договорна отговорност при забава на плащане" />
+      </div>
+      <div class="form-field">
+        <label for="caseDescInput">Описание на казуса *</label>
+        <textarea id="caseDescInput" class="modal-textarea" style="min-height:110px; margin-bottom:0;"
+          placeholder="Опиши фактическата обстановка и правния проблем..."></textarea>
+      </div>
+      <div class="form-field" style="margin-top:12px;">
+        <label for="caseFolderSelect">Папка</label>
+        <select id="caseFolderSelect" class="form-select"></select>
+      </div>
+      <div class="form-field" id="caseNewFolderWrap" style="display:none; margin-top:10px;">
+        <label for="caseNewFolderInput">Име на новата папка *</label>
+        <input type="text" id="caseNewFolderInput" class="form-input" placeholder="напр. Облигационно право" />
+      </div>
+      <div class="modal-footer" style="margin-top:16px;">
+        <button class="action-btn" onclick="closeModal('caseModal')">Отказ</button>
+        <button class="action-btn primary" id="saveCaseBtn">Запази и отвори казуса</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="appDialogModal" onclick="handleBackdropClick(event, 'appDialogModal')">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="appDialogTitle">Потвърждение</h2>
+        <button class="icon-btn" onclick="closeAppDialog(false)" aria-label="Затвори">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <p class="modal-desc" id="appDialogMessage"></p>
+      <div class="form-field" id="appDialogInputWrap" style="display:none;">
+        <label for="appDialogInput" id="appDialogInputLabel">Стойност</label>
+        <input type="text" id="appDialogInput" class="form-input" />
+      </div>
+      <div class="form-error" id="appDialogError" style="display:none;"></div>
+      <div class="modal-footer" style="margin-top:16px;">
+        <button class="action-btn" id="appDialogCancelBtn">Отказ</button>
+        <button class="action-btn primary" id="appDialogConfirmBtn">Потвърди</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
+
+  <script src="script/app_shell.js"></script>
+  <script>
+    initAppShell('laws');
+
+    (function () {
+      const bodyEl = document.getElementById('body');
+      document.addEventListener('click', e => {
+        const act = e.target.closest('[data-act]')?.dataset.act;
+        if (act === 'left') {
+          matchMedia('(max-width:760px)').matches
+            ? bodyEl.classList.toggle('show-l')
+            : bodyEl.classList.toggle('no-l');
+        }
+        if (act === 'theme') {
+          const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          syncAppTheme(next, true);
+        }
+      });
+    })();
+
+    window.LEX_BASE_PATH = 'lex-flex/';
+  </script>
+  <script src="lex-flex/manifest.js"></script>
+  <script src="lex-flex/scripts/state.js"></script>
+  <script src="lex-flex/scripts/laws-data.js"></script>
+  <script src="lex-flex/scripts/ui-stage.js"></script>
+  <script src="lex-flex/scripts/ui-drawers.js"></script>
+  <script src="lex-flex/scripts/ui-modals.js"></script>
+  <script src="lex-flex/scripts/cases.js"></script>
+  <script src="lex-flex/scripts/app.js"></script>
+</body>
+
+</html>

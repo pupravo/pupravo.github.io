@@ -1,0 +1,166 @@
+/* Unifies lex-flex visual tokens and layout with the LawLibUi app shell */
+:root {
+  --bg-app: var(--bg);
+  --bg-surface: var(--card);
+  --bg-subtle: var(--panel);
+  --bg-header: var(--panel);
+  --stack-1-bg: var(--panel);
+  --stack-2-bg: var(--bg);
+  --text-main: var(--text);
+  --text-muted: var(--dim);
+  --border: var(--line);
+  --accent: var(--pur);
+  --accent-soft: var(--pur-bg);
+  --neutral-bg: var(--raised);
+  --neutral-text: var(--text);
+  --radius: 10px;
+}
+
+:root[data-theme="dark"] {
+  --bg-app: var(--bg);
+  --bg-surface: var(--card);
+  --bg-subtle: var(--panel);
+  --bg-header: var(--panel);
+  --stack-1-bg: var(--panel);
+  --stack-2-bg: var(--bg);
+  --text-main: var(--text);
+  --text-muted: var(--dim);
+  --border: var(--line);
+  --accent: #7c6cff;
+  --accent-soft: var(--pur-bg);
+  --neutral-bg: var(--raised);
+  --neutral-text: var(--text);
+}
+
+/* Restore LawLibUi shell layout over lex-flex globals */
+body {
+  display: block;
+  overflow: hidden;
+  height: 100%;
+  min-height: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+header.topbar {
+  background-color: transparent;
+  color: var(--dim);
+  padding: 0 14px;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  position: static;
+  z-index: auto;
+}
+
+.laws-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.laws-main-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 26px 48px;
+}
+
+/* Sub-header inside main for law title & case controls */
+.laws-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.laws-brand h1 {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -.015em;
+  color: var(--text);
+}
+
+.laws-brand span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+.laws-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.laws-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.laws-actions .btn:hover {
+  background: var(--hover);
+  border-color: var(--faint);
+}
+
+.laws-actions .btn-accent {
+  background: var(--pur);
+  border-color: var(--pur);
+  color: #fff;
+}
+
+.laws-actions .btn-accent:hover {
+  opacity: .92;
+  background: var(--pur);
+}
+
+.laws-actions .toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--dim);
+  cursor: pointer;
+  margin-right: 4px;
+}
+
+.laws-stage-wrap {
+  padding: 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1060px;
+}
+
+.side-drawer {
+  z-index: 60;
+}
+
+.drawer-backdrop {
+  z-index: 55;
+}
+
+.modal-overlay {
+  z-index: 70;
+}
+
+@media (max-width: 760px) {
+  .laws-main-scroll {
+    padding: 16px 14px 40px;
+  }
+}
